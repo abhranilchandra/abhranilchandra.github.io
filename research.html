@@ -11,12 +11,12 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" crossorigin="anonymous">
     <!-- Custom Styles -->
     <link rel="stylesheet" href="assets/style.css">
-    
+
     <title>Research & Papers — Abhranil Chandra</title>
   </head>
   <body>
     <div class="container container-narrow pt-4 pb-5">
-      
+
       <!-- Top Bar -->
       <div class="topbar d-flex justify-content-between align-items-center">
         <div><strong>Abhranil Chandra</strong></div>
@@ -33,46 +33,118 @@
       <div class="mb-5">
         <h4 class="mb-3 border-bottom pb-2">Research Vision</h4>
         <p>
-          Building <em>Foundation-Model Agents</em> that unify internet-scale knowledge with decision-making: offline/unsupervised RL, generative world models, system-2 reasoning, tool-use, and scalable oversight. I aim to move beyond purely autoregressive training toward objectives and representations that support interactive learning, planning, and self-improvement.
+          Scaling <em>Deep RL with and for Foundation Models</em> to build generally capable agents: generative world models, open-ended exploration, unsupervised RL, and AI-generating algorithms, together with the science of reasoning and of foundation-model pre- and post-training. I aim to move beyond purely autoregressive training toward objectives and representations that support interactive learning, planning, and agents that improve themselves from experience rather than from rewards and human supervision alone.
         </p>
       </div>
 
       <div class="mb-5">
-        <h4 class="mb-3 border-bottom pb-2">Projects & Preprints</h4>
+        <h4 class="mb-3 border-bottom pb-2">Ongoing Projects</h4>
 
         <div class="paper-block">
-          <div class="paper-title">Shape of Thought: When Distribution Can Matter More than Correctness</div>
-          <div class="meta">ICLR 2025 (under review) · With R. Agarwal, A. Courville, S. Fischmeister, et al.</div>
+          <div class="paper-title">Meta-Reinforcement Learning for Self-Improving Agents</div>
+          <div class="meta">UMass Amherst · Sept 2026 – present · With S. Niekum, A. Goyal, L. Kirsch</div>
           <p class="mb-3">
-            Large-scale evidence that training on distribution-matched but incorrect CoTs can outperform training on correct but distribution-mismatched data. This reframes “reasoning supervision” and motivates RL-from-unverified trajectories.
+            Training LLM agents to get better at learning from experience, not just at the immediate task. We frame self-improvement as meta-RL and jointly train task-solving and self-improvement behaviours, so agents explore unfamiliar environments, diagnose failures, and build persistent skills, memories, and executable harnesses. A cost-aware meta-objective rewards gains in future held-out performance; evaluation covers interactive games and procedural physics environments.
+          </p>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">Unsupervised RL for Directed Exploration (R2D2)</div>
+          <div class="meta">UMass &amp; Princeton · Sept 2026 – present · With S. Niekum, B. Eysenbach, C. Chuck</div>
+          <p class="mb-3">
+            Moving unsupervised RL from offline to online settings. The goal is a core metric for evaluating unsupervised RL, a way to fold in the “directed” part of directed exploration, and a meta-algorithm with concrete choices for each component. Working name: R2D2 (Random Starts, Random Goals, Density Matching, Distribution Learning).
+          </p>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">Finite-Horizon World Models and Successor Representations</div>
+          <div class="meta">UMass &amp; Princeton · May 2026 – present · With S. Niekum, B. Eysenbach, A. Zhang</div>
+          <p class="mb-3">
+            Replacing the discount factor γ with an explicit integer horizon to fix the signal dilution and bootstrapping problems of geometric discounting. Two approaches: Finite-Horizon TD Flows, an off-policy flow-matching model predicting exact-step transition distributions up to H = 256 for zero-shot compositional planning, and Finite-Horizon One-Step Forward–Backward, a horizon-conditioned density-ratio model. On FourRooms and OGBench (PointMaze, AntMaze, Cube), they match or beat geometric TD flows on long-horizon modelling and allow zero-shot transfer across rewards and deadlines.
+          </p>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">Science of Post-Training for Self-Improving Models</div>
+          <div class="meta">Institute of Foundation Models · May 2026 – present · With R. Srivastava, J. Bhandari</div>
+          <p class="mb-3">
+            Training models for self-verification on hard long-horizon agentic tasks and unverifiable domains where the base model’s pass@k is zero, using upside-down RL. Also building the off-policy, value-based post-training and continual-learning pipeline for upcoming models. More in the upcoming model report.
+          </p>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">Scalable Data-Driven RL Pre-Training for Generalist Foundation Model Agents</div>
+          <div class="meta">UMass Amherst · Jan 2026 – present · With S. Niekum</div>
+          <p class="mb-3">
+            New unsupervised RL pretraining objectives for training LLMs from scratch, scaled to 1B-parameter models on a Chinchilla-optimal 20B tokens, improving perplexity and language-modelling evals over next-token prediction. Results soon.
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="mb-3 border-bottom pb-2">Papers &amp; Preprints</h4>
+
+        <div class="paper-block">
+          <div class="paper-title">Hierarchical Experimentalist Agents (HExA)</div>
+          <div class="meta">ICLR 2027 (under review) · Meta-Agents &amp; PTA Workshops @ NeurIPS 2026 · RLBrew @ RLC 2026 · With S. Vaidyanathan, U. Dhanuka, V. Gandhi, S. Niekum</div>
+          <p class="mb-3">
+            An experiment-centric, in-context RL framework in which LLM agents learn reusable skills from active experimentation instead of relying only on parametric knowledge, dense rewards, or post-training. A tool-using actor explores a simulator while an evolver distills contrastive strategies, failure modes, and partial successes into a compact skill bank. We introduce <em>InterPhyre</em>, a procedural physics environment for hypothesis generation, intervention, and cross-task skill transfer. Across Claude Sonnet, Qwen, and GPT-OSS, HExA gives large gains (64% vs. 2% on the hardest level with Sonnet), and zero-shot transferred skill banks add up to +36 points.
           </p>
           <div>
-            <a class="tag" target="_blank" href="https://openreview.net/pdf?id=JaRihIHbZm">paper</a>
+            <a class="tag" target="_blank" href="https://arxiv.org/abs/2606.29315">paper</a>
           </div>
         </div>
 
         <div class="paper-block">
-          <div class="paper-title">VideoAgent: Self-Improving Generative World Model for Embodied Planning</div>
-          <div class="meta">TMLR 2025 (under review) · RLBrew@RLC 2025 Spotlight · With S. Yang, B. Dai, S. Fischmeister, et al.</div>
+          <div class="paper-title">Subspace Tuning Enables Continual Learning</div>
+          <div class="meta">ICLR 2027 (under review) · With A. Chavan, K. Sareen, R. Tiwari, J. Obando-Ceron, S. Niekum, D. Khatri, et al.</div>
           <p class="mb-3">
-            Iterative visual plan refinement using VLM feedback and a self-consistency objective to improve a video world-model for decision-making; shows strong gains on simulated and real robot manipulation videos.
+            Reducing catastrophic forgetting in LLM fine-tuning by projecting full-parameter updates away from the pretrained model’s leading singular subspace.
           </p>
           <div>
-            <a class="tag" target="_blank" href="https://openreview.net/pdf?id=GDd5H92egZ">paper</a>
+            <a class="tag" target="_blank" href="https://arxiv.org/abs/2610.22293">paper</a>
           </div>
         </div>
 
         <div class="paper-block">
-          <div class="paper-title">ReFeR: Hierarchical Agents for Reasoning & Evaluation</div>
-          <div class="meta">TMLR 2025 · With Y. Narsupalli, S. Muppirala, M. Gupta, P. Goyal</div>
+          <div class="paper-title">Keep Learning but Keep Your Manners: Toward Continual Learning with Spectral Bandpass Update</div>
+          <div class="meta">In preparation · With V. Garimella, S. Chatterjee, S. Niekum</div>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">Shape of Thought: When Distribution Matters More than Correctness in Reasoning Tasks</div>
+          <div class="meta">TMLR (under review) · With A. Agrawal, A. Hosseini, S. Fischmeister, R. Agarwal, N. Goyal, A. Courville</div>
+          <p class="mb-3">
+            Large-scale evidence that training on distribution-matched but incorrect CoTs can outperform training on correct but distribution-mismatched data, with up to +20 points over human-written correct data across MATH, GSM8K, and Countdown. This reframes “reasoning supervision” and motivates RL from unverified trajectories.
+          </p>
+          <div>
+            <a class="tag" target="_blank" href="https://arxiv.org/abs/2512.22255">paper</a>
+          </div>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">VideoAgent: Self-Improving Video World Models for Embodied Planning</div>
+          <div class="meta">LAW @ NeurIPS 2025 Spotlight · RLBrew @ RLC 2025 Spotlight · TMLR (under review) · With A. Soni, S. Venkataraman, S. Fischmeister, P. Liang, B. Dai, S. Yang</div>
+          <p class="mb-3">
+            Iterative visual plan refinement using VLM feedback and a self-conditioning consistency objective to improve a video world-model for decision-making; shows strong gains on simulated and real robot manipulation videos.
+          </p>
+          <div>
+            <a class="tag" target="_blank" href="https://arxiv.org/abs/2410.10076">paper</a>
+            <a class="tag" target="_blank" href="https://video-as-agent.github.io">website</a>
+          </div>
+        </div>
+
+        <div class="paper-block">
+          <div class="paper-title">ReFeR: Improving Reasoning and Evaluation through Hierarchy of Models</div>
+          <div class="meta">TMLR 2025 · SoLaR &amp; SFLLM @ NeurIPS 2024 · With Y. Narsupalli, S. Muppirala, M. Gupta, P. Goyal</div>
           <p class="mb-3">
             Small LLMs act as peer reviewers; a larger LLM acts as an area chair—reducing cost while improving alignment and reliability across generation, multimodal evaluation, and reasoning tasks.
           </p>
           <div>
-            <a class="tag" target="_blank" href="https://arxiv.org/pdf/2401.09243">paper</a>
+            <a class="tag" target="_blank" href="https://openreview.net/forum?id=otSHFe8wTf">paper</a>
           </div>
         </div>
-        
+
         <div class="paper-block">
             <div class="paper-title">MMLU-Pro</div>
             <div class="meta">NeurIPS Datasets & Benchmarks 2024 (Spotlight) · With Wenhu Chen lab</div>
@@ -85,18 +157,23 @@
       <div class="mb-5">
         <h4 class="mb-3 border-bottom pb-2">Publications (List)</h4>
         <ul class="mb-2">
-          <li>Shape of Thought (ICLR’25 under review). <a target="_blank" href="https://openreview.net/pdf?id=JaRihIHbZm">paper</a></li>
-          <li>VideoAgent (TMLR’25 under review). <a target="_blank" href="https://openreview.net/pdf?id=GDd5H92egZ">paper</a></li>
+          <li>Hierarchical Experimentalist Agents (ICLR’27 under review; Meta-Agents &amp; PTA @ NeurIPS’26; RLBrew @ RLC’26). <a target="_blank" href="https://arxiv.org/abs/2606.29315">paper</a></li>
+          <li>Subspace Tuning Enables Continual Learning (ICLR’27 under review). <a target="_blank" href="https://arxiv.org/abs/2610.22293">paper</a></li>
+          <li>Shape of Thought (TMLR under review). <a target="_blank" href="https://arxiv.org/abs/2512.22255">paper</a></li>
+          <li>VideoAgent (LAW @ NeurIPS’25 Spotlight; RLBrew @ RLC’25 Spotlight). <a target="_blank" href="https://arxiv.org/abs/2410.10076">paper</a></li>
+          <li>ReFeR (TMLR’25; SoLaR &amp; SFLLM @ NeurIPS’24). <a target="_blank" href="https://openreview.net/forum?id=otSHFe8wTf">paper</a></li>
           <li>MMLU-Pro (NeurIPS D&B’24 Spotlight). <a target="_blank" href="https://arxiv.org/pdf/2406.01574">paper</a></li>
           <li>VideoEval (EMNLP’24). <a target="_blank" href="https://aclanthology.org/2024.emnlp-main.127.pdf">paper</a></li>
           <li>Naturalized Trivia QA (EMNLP’24). <a target="_blank" href="https://aclanthology.org/2024.emnlp-main.1140.pdf">paper</a></li>
-          <li>DiffClone (NeurIPS TOTO’23). <a target="_blank" href="https://ceur-ws.org/Vol-3164/paper10.pdf">paper</a></li>
+          <li>DiffClone (NeurIPS TOTO’23). <a target="_blank" href="https://arxiv.org/abs/2401.09243">paper</a></li>
+          <li>CABACE: Acronym and Long-Form Extraction (SDU @ AAAI’22).</li>
+          <li>Pre-Trained Language Models for Eye-Tracking Prediction (CMCL @ NAACL’21).</li>
         </ul>
       </div>
 
       <div class="pb-5">
         <a class="btn btn-dark" href="index.html">← Back to Home</a>
-        <a class="btn btn-outline-dark ml-2" target="_blank" href="assets/Resume_Nov25.pdf">Download CV</a>
+        <a class="btn btn-outline-dark ml-2" target="_blank" href="assets/Resume_Dec26.pdf">Download CV</a>
       </div>
     </div>
 
